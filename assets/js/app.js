@@ -6,7 +6,7 @@
       const email=document.getElementById('email').value.trim();
       const pass=document.getElementById('password').value;
       if(!email||!pass){toast('Email dan password wajib diisi');return}
-      currentRole=document.getElementById('role').value;
+      const _p=JSON.parse(localStorage.getItem('peopleflowProfiles')||'{}');const _m=['HRD','Manajemen','Karyawan'].find(r=>((_p[r]&&_p[r].email)||({HRD:'hrd@pta.co.id',Manajemen:'manager@pta.co.id',Karyawan:'karyawan@pta.co.id'}[r]))===email);if(_m)currentRole=_m;
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
       const name=currentRole==='Karyawan'?'Andi Pratama':currentRole==='Manajemen'?'Salwa':'Almeida';

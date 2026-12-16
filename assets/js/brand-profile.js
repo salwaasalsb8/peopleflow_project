@@ -54,9 +54,10 @@
   // Keep the header identity synchronized after login, using any saved profile edits.
   const loginForm=document.getElementById('loginForm');
   if(loginForm)loginForm.addEventListener('submit',e=>{
-    const role=document.getElementById('role')?.value||'HRD',p=getProfile(role);
     const email=document.getElementById('email')?.value.trim(),password=document.getElementById('password')?.value;
-    if(email!==p.email||password!==p.password){e.preventDefault();e.stopImmediatePropagation();toast('Email atau password tidak sesuai untuk akun '+roleLabel(role));return}
+    const matchedRole=['HRD','Manajemen','Karyawan'].find(r=>{const p=getProfile(r);return p.email===email&&p.password===password});
+    if(!matchedRole){e.preventDefault();e.stopImmediatePropagation();toast('Email atau password tidak sesuai');return}
+    currentRole=matchedRole;
   },true);
   if(loginForm)loginForm.addEventListener('submit',()=>setTimeout(()=>{
     if(!document.getElementById('app')?.classList.contains('hidden')){

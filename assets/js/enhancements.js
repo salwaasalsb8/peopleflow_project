@@ -69,7 +69,7 @@ roleMenus.Manajemen.push(['leave','calendar-days','Persetujuan Cuti & Izin'],['m
 roleMenus.Karyawan=[['dashboard','layout-dashboard','Dashboard Saya'],['myattendance','calendar-check','Riwayat & Performa'],['mypayslip','file-text','Slip Gaji Saya'],['myovertime','clock-3','Ajukan Lembur'],['leave','calendar-days','Cuti & Izin'],['myprofile','user-round','Profil Saya']];
 // Role Admin dan Payroll tidak tersedia pada versi ini.
 const roleSelect=$('role');if(roleSelect){[...roleSelect.options].forEach(o=>{if(o.value==='Payroll'||o.value==='Admin')o.remove();if(o.value==='Manajemen')o.textContent='Master Manager'})}
-const loginNote=document.querySelector('.demo-note');if(loginNote)loginNote.innerHTML='<b>Akun demo untuk presentasi</b><br>HRD: hrd@pta.co.id · demo123<br>Master Manager: manager@pta.co.id · demo123<br>Karyawan: karyawan@pta.co.id · demo123<br><span class="small">Akun dan akses bersifat simulasi lokal.</span>';
+
 const profileNames={HRD:'Almeida',Manajemen:'Salwa',Karyawan:'Andi Pratama'};
 const originalDashboard=window.dashboardView;
 window.dashboardView=()=>{
